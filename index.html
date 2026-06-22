@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christian Mission School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1A2B4A;
+      --navy-light: #243660;
+      --gold: #C9973A;
+      --gold-light: #E6B865;
+      --ivory: #F8F5EE;
+      --slate: #4A5568;
+      --white: #FFFFFF;
+      --text: #2D3748;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26, 43, 74, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 42px; height: 42px;
+    }
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .nav-name span { color: var(--gold-light); display: block; font-size: 0.7rem; font-family: 'Inter', sans-serif; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 100px 5% 60px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #0f1a2e 0%, #1A2B4A 50%, #243660 100%);
+    }
+    /* Cross watermark */
+    .hero-cross {
+      position: absolute;
+      right: 5%; top: 50%; transform: translateY(-50%);
+      width: 420px; height: 420px;
+      opacity: 0.06;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 680px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      border-left: 3px solid var(--gold);
+      padding-left: 12px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,151,58,0.08); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    /* ── STAINED GLASS DIVIDER ── */
+    .divider-wrap {
+      display: flex; justify-content: center;
+      padding: 10px 0;
+      background: var(--ivory);
+    }
+    .divider-wrap.white { background: var(--white); }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 88px 5%; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--slate);
+      max-width: 580px;
+      line-height: 1.75;
+      margin-bottom: 52px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--ivory); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px;
+      border-radius: 8px;
+    }
+    .about-img-placeholder svg { opacity: 0.3; }
+    .about-img-placeholder p {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    .gold-bar {
+      width: 48px; height: 4px;
+      background: var(--gold);
+      margin-bottom: 20px;
+      border-radius: 2px;
+    }
+    .about-text p {
+      color: var(--slate);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+    .values-list {
+      list-style: none;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .values-list li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .values-list li::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── PROGRAMMES ── */
+    #programmes { background: var(--white); }
+    .programmes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .prog-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 36px 28px;
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .prog-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .prog-card:hover { box-shadow: 0 12px 40px rgba(26,43,74,0.10); border-color: var(--gold-light); transform: translateY(-4px); }
+    .prog-card:hover::after { transform: scaleX(1); }
+    .prog-icon {
+      width: 52px; height: 52px;
+      background: rgba(201,151,58,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .prog-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .prog-card p { font-size: 0.9rem; color: var(--slate); line-height: 1.7; }
+    .prog-grade {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* ── FAITH ── */
+    #faith {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+    #faith .section-title { color: var(--white); }
+    #faith .section-sub { color: rgba(255,255,255,0.65); margin-left: auto; margin-right: auto; }
+    .verse-block {
+      max-width: 700px;
+      margin: 0 auto 56px;
+      padding: 40px;
+      border: 1px solid rgba(201,151,58,0.3);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      position: relative;
+    }
+    .verse-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.25;
+      position: absolute;
+      top: -10px; left: 20px;
+      line-height: 1;
+    }
+    .verse-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+    }
+    .verse-ref {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .pillar {
+      padding: 28px 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      text-align: center;
+    }
+    .pillar svg { margin-bottom: 16px; }
+    .pillar h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .pillar p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ── ADMISSIONS ── */
+    #admissions { background: var(--ivory); }
+    .admission-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      display: flex; gap: 20px;
+      padding-bottom: 32px;
+      position: relative;
+    }
+    .step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 19px; top: 40px; bottom: 0;
+      width: 2px;
+      background: #E2E8F0;
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .step-active .step-num { background: var(--gold); color: var(--navy); }
+    .step-body h4 {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .step-body p { font-size: 0.875rem; color: var(--slate); line-height: 1.65; }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 40px;
+      border: 1px solid #E2E8F0;
+    }
+    .contact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .contact-item {
+      display: flex; gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: rgba(201,151,58,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item-text strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 3px; }
+    .contact-item-text span { font-size: 0.95rem; color: var(--navy); }
+    .contact-card .btn-primary { width: 100%; text-align: center; margin-top: 28px; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1a2e;
+      padding: 60px 5% 30px;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 14px; }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+    .footer-tagline { font-size: 0.85rem; line-height: 1.7; }
+    .footer-col h5 {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem;
+    }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── HAMBURGER (mobile) ── */
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); margin: 4px 0; border-radius: 2px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid, .admission-wrap { grid-template-columns: 1fr; }
+      .programmes-grid { grid-template-columns: 1fr 1fr; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .programmes-grid, .pillars-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .values-list { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-brand" href="#">
+    <svg class="nav-logo" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="20" stroke="#C9973A" stroke-width="1.5"/>
+      <rect x="18.5" y="8" width="5" height="26" rx="2" fill="#C9973A"/>
+      <rect x="9" y="16" width="24" height="5" rx="2" fill="#C9973A"/>
+    </svg>
+    <div class="nav-name">
+      Christian Mission School
+     <center> <span>Train To Lead</span> </center>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#faith">Our Faith</a></li>
+    <li><a href="#admissions">Admissions</a></li>
+    <li><a href="#admissions" class="nav-cta">Apply Now</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <!-- Cross watermark -->
+  <svg class="hero-cross" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="170" y="40" width="80" height="340" rx="12" fill="white"/>
+    <rect x="60" y="150" width="300" height="80" rx="12" fill="white"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Established with Purpose &amp; Faith</div>
+    <h1>Where Learning Meets <em>God's Light</em></h1>
+    <p class="hero-sub">Christian Mission School is committed to raising young minds in wisdom, character, and faith — offering a holistic education grounded in Christian values and academic excellence.</p>
+    <div class="hero-actions">
+      <a href="#admissions" class="btn-primary">Apply for Admission</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+      <div>
+        <div class="stat-num">1,200+</div>
+        <div class="stat-label">Students Enrolled</div>
+      </div>
+      <div>
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Board Pass Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img-placeholder">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <rect x="30" y="10" width="20" height="60" rx="4" fill="white"/>
+          <rect x="10" y="28" width="60" height="20" rx="4" fill="white"/>
+        </svg>
+        <p>School Building Image</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-eyebrow">About Our School</div>
+      <div class="gold-bar"></div>
+      <h2 class="section-title">A Legacy of Faith-Based Education</h2>
+      <p>Christian Mission School was founded on the belief that every child is a gift from God, deserving of an education that shapes not just the mind, but the heart and soul. For over three decades, we have guided students from Nursery through Senior Secondary, equipping them to lead lives of purpose and integrity.</p>
+      <p>Our campus is a place where academic rigour meets spiritual nourishment — where curiosity is encouraged, character is built, and community is cherished.</p>
+      <ul class="values-list">
+        <li>Faith &amp; Integrity</li>
+        <li>Academic Excellence</li>
+        <li>Compassion &amp; Service</li>
+        <li>Discipline &amp; Growth</li>
+        <li>Inclusive Community</li>
+        <li>Holistic Development</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIVIDER ── -->
+<div class="divider-wrap">
+  <svg width="320" height="32" viewBox="0 0 320 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="16" x2="120" y2="16" stroke="#E2C97E" stroke-width="1"/>
+    <polygon points="148,4 152,16 148,28 158,16" fill="#C9973A" opacity="0.5"/>
+    <rect x="155" y="12" width="10" height="8" rx="1" fill="#C9973A" opacity="0.8"/>
+    <rect x="158.5" y="7" width="3" height="18" rx="1" fill="#C9973A"/>
+    <polygon points="172,4 168,16 172,28 162,16" fill="#C9973A" opacity="0.5"/>
+    <line x1="200" y1="16" x2="320" y2="16" stroke="#E2C97E" stroke-width="1"/>
+    <!-- diamonds -->
+    <circle cx="130" cy="16" r="4" fill="#C9973A" opacity="0.6"/>
+    <circle cx="190" cy="16" r="4" fill="#C9973A" opacity="0.6"/>
+  </svg>
+</div>
+
+<!-- ── PROGRAMMES ── -->
+<section id="programmes">
+  <div class="section-eyebrow">Academics</div>
+  <h2 class="section-title">Our Programmes</h2>
+  <p class="section-sub">From the earliest years to Senior Secondary, our structured curriculum blends national standards with values-based education.</p>
+  <div class="programmes-grid">
+    <div class="prog-card">
+      <div class="prog-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="10" r="5" stroke="#C9973A" stroke-width="2"/>
+          <path d="M5 24c0-5 4-8 9-8s9 3 9 8" stroke="#C9973A" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Pre-Primary</h3>
+      <p>A warm, play-based foundation that fosters curiosity, language, and early social skills in a nurturing Christian environment.</p>
+      <span class="prog-grade">Nursery – KG II</span>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="4" y="6" width="20" height="16" rx="2" stroke="#C9973A" stroke-width="2"/>
+          <path d="M4 11h20" stroke="#C9973A" stroke-width="2"/>
+          <path d="M10 6V4M18 6V4" stroke="#C9973A" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Primary School</h3>
+      <p>Building strong academic foundations in language, mathematics, science and moral education through structured, engaging learning.</p>
+      <span class="prog-grade">Classes I – V</span>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 3L4 8v6c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V8L14 3z" stroke="#C9973A" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Middle School</h3>
+      <p>Deepening subject knowledge, critical thinking and leadership through broader academic exposure and co-curricular opportunities.</p>
+      <span class="prog-grade">Classes VI – VIII</span>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="5" y="4" width="18" height="22" rx="2" stroke="#C9973A" stroke-width="2"/>
+          <path d="M9 10h10M9 14h10M9 18h6" stroke="#C9973A" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Secondary School</h3>
+      <p>Rigorous preparation for board examinations with dedicated faculty, structured study plans, and strong pastoral support.</p>
+      <span class="prog-grade">Classes IX – X</span>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M6 22l8-18 8 18" stroke="#C9973A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 16h10" stroke="#C9973A" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Senior Secondary</h3>
+      <p>Science, Commerce, and Humanities streams offered with expert faculty, lab facilities, and career counselling for every student.</p>
+      <span class="prog-grade">Classes XI – XII</span>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M5 20 L14 6 L23 20" stroke="#C9973A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="6" r="3" stroke="#C9973A" stroke-width="2"/>
+          <rect x="9" y="20" width="10" height="5" rx="1" stroke="#C9973A" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3>Co-Curricular</h3>
+      <p>Sports, music, art, drama, Bible study groups, and community outreach programmes — because education extends beyond the classroom.</p>
+      <span class="prog-grade">All Classes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAITH ── -->
+<section id="faith">
+  <div class="section-eyebrow">Our Foundation</div>
+  <h2 class="section-title">Rooted in Faith</h2>
+  <p class="section-sub">Our Christian identity shapes every aspect of school life — from the values we teach to the community we build.</p>
+  <div class="verse-block">
+    <div class="verse-mark">"</div>
+    <p class="verse-text">Train up a child in the way he should go, and when he is old he will not depart from it.</p>
+    <p class="verse-ref">Proverbs 22:6</p>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect x="17" y="5" width="6" height="30" rx="2" fill="#C9973A" opacity="0.8"/>
+        <rect x="8" y="14" width="24" height="6" rx="2" fill="#C9973A" opacity="0.8"/>
+      </svg>
+      <h4>Daily Devotion</h4>
+      <p>Morning assemblies with prayer, scripture reading, and worship set a purposeful tone for each school day.</p>
+    </div>
+    <div class="pillar">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="14" r="7" stroke="#C9973A" stroke-width="2" opacity="0.8"/>
+        <path d="M8 34c0-7 5.4-12 12-12s12 5 12 12" stroke="#C9973A" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+      <h4>Pastoral Care</h4>
+      <p>Dedicated pastoral counsellors support students' emotional, spiritual, and personal well-being throughout the year.</p>
+    </div>
+    <div class="pillar">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <path d="M8 30 L20 8 L32 30 Z" stroke="#C9973A" stroke-width="2" stroke-linejoin="round" opacity="0.8"/>
+        <path d="M15 22 h10" stroke="#C9973A" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+      <h4>Bible Education</h4>
+      <p>Scripture study is woven into the curriculum, helping students discover timeless wisdom for everyday life.</p>
+    </div>
+    <div class="pillar">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <path d="M20 8c-7 0-14 5-14 11s7 8 14 8 14-2 14-8S27 8 20 8z" stroke="#C9973A" stroke-width="2" opacity="0.8"/>
+        <path d="M14 27c0 4 2.7 7 6 7s6-3 6-7" stroke="#C9973A" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+      <h4>Community Service</h4>
+      <p>Students participate in outreach, charity drives, and mission projects that cultivate compassion for neighbours in need.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIVIDER ── -->
+<div class="divider-wrap">
+  <svg width="320" height="32" viewBox="0 0 320 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="16" x2="120" y2="16" stroke="#E2C97E" stroke-width="1"/>
+    <polygon points="148,4 152,16 148,28 158,16" fill="#C9973A" opacity="0.5"/>
+    <rect x="155" y="12" width="10" height="8" rx="1" fill="#C9973A" opacity="0.8"/>
+    <rect x="158.5" y="7" width="3" height="18" rx="1" fill="#C9973A"/>
+    <polygon points="172,4 168,16 172,28 162,16" fill="#C9973A" opacity="0.5"/>
+    <line x1="200" y1="16" x2="320" y2="16" stroke="#E2C97E" stroke-width="1"/>
+    <circle cx="130" cy="16" r="4" fill="#C9973A" opacity="0.6"/>
+    <circle cx="190" cy="16" r="4" fill="#C9973A" opacity="0.6"/>
+  </svg>
+</div>
+
+<!-- ── ADMISSIONS ── -->
+<section id="admissions">
+  <div class="section-eyebrow">Join Our School</div>
+  <h2 class="section-title">Admissions</h2>
+  <p class="section-sub">We welcome families who share our commitment to faith, learning, and community. Here's how to begin the journey.</p>
+  <div class="admission-wrap">
+    <ul class="steps-list">
+      <li class="step step-active">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Collect Application Form</h4>
+          <p>Visit the school office or download the form from our website. Forms are available from January each year for the upcoming academic session.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Submit Documents</h4>
+          <p>Submit the completed form with birth certificate, previous school report card, passport photographs, and transfer certificate (where applicable).</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Entrance Assessment</h4>
+          <p>Students seeking admission to Class I and above may be invited for a brief written and oral assessment to determine appropriate class placement.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Parent Interview</h4>
+          <p>A short meeting with the Principal or Vice Principal helps us understand each child's needs and share our school's vision with families.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Confirmation &amp; Fee Payment</h4>
+          <p>Upon selection, parents receive an offer letter and complete enrollment by paying the admission fee within the stipulated date.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="contact-card">
+      <h3>Get in Touch</h3>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2C7.24 2 5 4.24 5 7c0 3.75 5 11 5 11s5-7.25 5-11c0-2.76-2.24-5-5-5z" stroke="#C9973A" stroke-width="1.6"/>
+            <circle cx="10" cy="7" r="2" stroke="#C9973A" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="contact-item-text">
+          <strong>Address</strong>
+          <span>Christian Mission School, Mission Road,<br>Your Town – 000000, State</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5a2 2 0 012-2h1.5l1.5 3.5-1.5 1.5a10.5 10.5 0 005 5l1.5-1.5L16.5 13H17a2 2 0 012 2v1.5a2 2 0 01-2 2A16 16 0 013 3.5" stroke="#C9973A" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="contact-item-text">
+          <strong>Phone</strong>
+          <span>+91 00000 00000</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="4" width="16" height="13" rx="2" stroke="#C9973A" stroke-width="1.6"/>
+            <path d="M2 7l8 5 8-5" stroke="#C9973A" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <span>info@christianmissionschool.edu.in</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8" stroke="#C9973A" stroke-width="1.6"/>
+            <path d="M10 5v5l3 3" stroke="#C9973A" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="contact-item-text">
+          <strong>Office Hours</strong>
+          <span>Mon – Sat, 8:00 AM – 3:00 PM</span>
+        </div>
+      </div>
+      <a href="mailto:info@christianmissionschool.edu.in" class="btn-primary">Send Us a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Christian Mission School</div>
+      <p class="footer-tagline">Nurturing faith, knowledge, and character since our founding. We believe every child is created with purpose, and we exist to help them discover it.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programmes">Programmes</a></li>
+        <li><a href="#faith">Our Faith</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Academics</h5>
+      <ul>
+        <li><a href="#programmes">Pre-Primary</a></li>
+        <li><a href="#programmes">Primary</a></li>
+        <li><a href="#programmes">Middle School</a></li>
+        <li><a href="#programmes">Senior Secondary</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">Mission Road, Your Town</a></li>
+        <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+        <li><a href="mailto:info@christianmissionschool.edu.in">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Christian Mission School. All rights reserved.</span>
+    <span>Designed with <span style="color:#C9973A">♥</span> &amp; <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<script>
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
